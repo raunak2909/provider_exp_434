@@ -1,14 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:provider_exp_434/counter_provider.dart';
+import 'package:provider_exp_434/list_page.dart';
+import 'package:provider_exp_434/list_provider.dart';
 import 'package:provider_exp_434/next_page.dart';
 
 void main() {
   runApp(
-      ChangeNotifierProvider(
-          create: (_) => CounterProvider(),
-          child: const MyApp()
-      )
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (context) => ListProvider()),
+        ChangeNotifierProvider(create: (_) => CounterProvider()),
+      ],
+      child: MyApp(),
+    ),
   );
 }
 
@@ -23,13 +28,12 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: MyHomePage(),
+      home: ListPage(),
     );
   }
 }
 
 class MyHomePage extends StatelessWidget {
-
   @override
   Widget build(BuildContext context) {
     print("build function called");
@@ -69,18 +73,25 @@ class MyHomePage extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
             const Text('You have pushed the button this many times:'),
-            Text(
-              //'${Provider.of<CounterProvider>(context).getCount()}',
-              '${context.watch<CounterProvider>().getCount()}',
-              style: Theme.of(context).textTheme.headlineMedium,
+            Consumer<CounterProvider>(
+              builder: (ctx, provider, _) {
+                return Text(
+                  //'${Provider.of<CounterProvider>(context).getCount()}',
+                  '${provider.getCount()}',
+                  style: Theme.of(context).textTheme.headlineMedium,
+                );
+              },
             ),
           ],
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: (){
+        onPressed: () {
           //Provider.of<CounterProvider>(context, listen: false).increment();
-          Navigator.push(context, MaterialPageRoute(builder: (context) => NextPage()));
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => NextPage()),
+          );
         },
         tooltip: 'Increment',
         child: const Icon(Icons.add),

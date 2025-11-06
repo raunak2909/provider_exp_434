@@ -11,7 +11,7 @@ class CounterProvider extends ChangeNotifier{
   ///delete
   ///get
   ///
-  ///2. Database notes app with Provider
+  ///2.Database notes app with Provider (Task)
   int getCount() => _count;
 
   ///actions (data changes)
